@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Destiny X — AI-Powered Astrology, Palm Reading, Numerology & Kundli. Discover your cosmic blueprint."/>
+<title>Destiny X — Beyond the Horizon</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+/* ── RESET & ROOT ─────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:       #06040F;
+  --bg2:      #0D0720;
+  --purple:   #7C3AED;
+  --purpleD:  #4C1D95;
+  --indigo:   #4338CA;
+  --gold:     #F59E0B;
+  --goldL:    #FCD34D;
+  --neon:     #818CF8;
+  --cyan:     #22D3EE;
+  --green:    #10B981;
+  --teal:     #0891B2;
+  --amber:    #D97706;
+  --emerald:  #059669;
+  --white:    #FFFFFF;
+  --off:      #E2E0FF;
+  --muted:    #9D8FBF;
+  --card:     #110D2A;
+  --border:   #2E1F5E;
+  --r:        12px;
+  --glow-purple: 0 0 32px rgba(124,58,237,.55);
+  --glow-gold:   0 0 32px rgba(245,158,11,.55);
+  --glow-neon:   0 0 24px rgba(129,140,248,.45);
+}
+html{scroll-behavior:smooth}
+input[type="date"], input[type="time"] {
+  color-scheme: dark;
+}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Outfit','Segoe UI',system-ui,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+img{max-width:100%;display:block}
+
+/* ── SCROLLBAR ────────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px}
+
+/* ── CANVAS BACKGROUND ────────────────────────────────────────────── */
+#stars-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:-1;
+}
+
+/* ── NAV ──────────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:64px;
+  background:rgba(6,4,15,.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(46,31,94,.5);
+  transition:all .3s;
+}
+nav.scrolled{background:rgba(6,4,15,.95)}
+.nav-logo{
+  font-size:1.25rem;font-weight:700;letter-spacing:.1em;
+  background:linear-gradient(135deg,var(--white),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-logo span{color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.nav-links{display:flex;gap:1.75rem;align-items:center}
+.nav-links a{
+  font-size:.85rem;color:var(--muted);letter-spacing:.05em;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  background:var(--purple);color:var(--white);
+  padding:.45rem 1.2rem;border-radius:20px;font-size:.85rem;font-weight:600;
+  border:1px solid var(--neon);
+  transition:all .2s;box-shadow:var(--glow-purple);
+}
+.nav-cta:hover{background:var(--neon);border-color:var(--white)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;padding:4px}
+.nav-hamburger span{
+  display:block;width:22px;height:2px;
+  background:var(--white);border-radius:2px;transition:all .3s;
+}
+
+/* ── SECTIONS BASE ────────────────────────────────────────────────── */
+section{position:relative;z-index:1}
+
+/* ── HERO ─────────────────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6rem 1.5rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(124,58,237,.15);
+  border:1px solid rgba(124,58,237,.4);
+  border-radius:20px;padding:.35rem 1rem;
+  font-size:.75rem;letter-spacing:.12em;color:var(--gold);font-weight:600;
+  margin-bottom:2rem;
+  animation:fadeDown .8s ease both;
+}
+.hero-badge::before{content:"✦";color:var(--gold)}
+.hero-badge::after{content:"✦";color:var(--gold)}
+.hero-orb{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(600px,90vw);height:min(600px,90vw);
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 35%, rgba(124,58,237,.35) 0%, rgba(67,56,202,.12) 50%, transparent 75%);
+  animation:orbPulse 6s ease-in-out infinite;
+  pointer-events:none;
+}
+.hero-orb::before{
+  content:"";position:absolute;inset:20px;border-radius:50%;
+  border:1px solid rgba(129,140,248,.25);
+  animation:rotateSlow 20s linear infinite;
+}
+.hero-orb::after{
+  content:"";position:absolute;inset:60px;border-radius:50%;
+  border:1px solid rgba(245,158,11,.2);
+  animation:rotateSlow 12s linear infinite reverse;
+}
+.hero-zodiac-ring{
+  position:absolute;top:50%;left:50%;
+  width:min(520px,85vw);height:min(520px,85vw);
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid rgba(129,140,248,.12);
+  animation:rotateSlow 40s linear infinite;
+  pointer-events:none;
+}
+.zodiac-symbol{
+  position:absolute;font-size:1.1rem;transform-origin:center;
+  color:rgba(129,140,248,.6);
+  transition:color .3s;
+}
+.hero-title{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(3.5rem,10vw,8rem);
+  font-weight:700;letter-spacing:.06em;line-height:.95;
+  animation:fadeUp .9s .2s ease both;
+  position:relative;z-index:2;
+}
+.hero-title .word-destiny{
+  background:linear-gradient(135deg,var(--white) 20%,var(--off) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;
+}
+.hero-title .word-x{
+  color:var(--gold);
+  -webkit-text-fill-color:var(--gold);
+  text-shadow:0 0 60px rgba(245,158,11,.5);
+  display:block;
+}
+.hero-sub{
+  font-size:clamp(.85rem,2vw,1.1rem);color:var(--muted);
+  letter-spacing:.08em;margin:.75rem 0 2rem;
+  animation:fadeUp .9s .4s ease both;
+  position:relative;z-index:2;
+}
+.hero-sub span{color:var(--neon)}
+.hero-pills{
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;
+  margin-bottom:2.5rem;
+  animation:fadeUp .9s .5s ease both;
+  position:relative;z-index:2;
+}
+.pill{
+  background:rgba(124,58,237,.2);
+  border:1px solid rgba(129,140,248,.3);
+  border-radius:20px;padding:.3rem .9rem;
+  font-size:.8rem;color:var(--off);
+  transition:all .2s;
+}
+.pill:hover{background:rgba(124,58,237,.4);border-color:var(--neon)}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .9s .6s ease both;
+  position:relative;z-index:2;
+}
+.btn-primary{
+  background:var(--purple);color:var(--white);
+  padding:.8rem 2rem;border-radius:30px;font-size:.95rem;font-weight:600;
+  border:1.5px solid var(--neon);
+  box-shadow:var(--glow-purple);
+  transition:all .25s;
+}
+.btn-primary:hover{background:var(--neon);transform:translateY(-2px);box-shadow:0 0 40px rgba(129,140,248,.6)}
+.btn-outline{
+  background:transparent;color:var(--gold);
+  padding:.8rem 2rem;border-radius:30px;font-size:.95rem;font-weight:600;
+  border:1.5px solid var(--gold);
+  transition:all .25s;
+}
+.btn-outline:hover{background:rgba(245,158,11,.1);transform:translateY(-2px)}
+.scroll-cue{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:var(--muted);font-size:.75rem;letter-spacing:.1em;
+  animation:fadeUp 1s 1s ease both;
+}
+.scroll-cue::after{
+  content:"";display:block;width:1px;height:40px;
+  background:linear-gradient(to bottom,var(--neon),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+
+/* ── SECTION COMMON ───────────────────────────────────────────────── */
+.section-label{
+  font-size:.7rem;letter-spacing:.18em;color:var(--gold);font-weight:700;
+  text-transform:uppercase;margin-bottom:.6rem;
+}
+.section-title{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(1.8rem,4vw,3rem);font-weight:700;
+  line-height:1.15;margin-bottom:.75rem;
+}
+.section-desc{
+  font-size:1rem;color:var(--muted);max-width:560px;line-height:1.7;
+}
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.pad{padding:6rem 0}
+
+/* ── GRID CARDS ───────────────────────────────────────────────────── */
+.glass-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:1.5rem;
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.glass-card::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,58,237,.08) 0%,transparent 60%);
+  opacity:0;transition:opacity .3s;
+  pointer-events:none;
+}
+.glass-card:hover{
+  border-color:var(--purple);
+  transform:translateY(-4px);
+  box-shadow:var(--glow-purple);
+}
+.glass-card:hover::before{opacity:1}
+.card-icon{
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  background:rgba(124,58,237,.2);
+  border:1px solid rgba(124,58,237,.4);
+  margin-bottom:1rem;
+}
+
+/* ── ABOUT SECTION ────────────────────────────────────────────────── */
+#about{background:var(--bg2)}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+}
+.about-features{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;
+}
+.about-orb{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:400px;
+}
+.orb-core{
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(124,58,237,.8),rgba(67,56,202,.4),transparent);
+  border:2px solid var(--gold);
+  box-shadow:0 0 60px rgba(124,58,237,.4),0 0 120px rgba(124,58,237,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+  animation:orbPulse 4s ease-in-out infinite;
+}
+.orb-ring{
+  position:absolute;border-radius:50%;border:1px solid;
+  animation:rotateSlow linear infinite;
+}
+
+/* ── FEATURES SECTION ─────────────────────────────────────────────── */
+#features{background:var(--bg)}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.25rem;
+  margin-top:3rem;
+}
+.feature-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.75rem;transition:all .3s;cursor:default;position:relative;overflow:hidden;
+}
+.feature-card::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--purple),transparent);
+  transform:scaleX(0);transition:transform .3s;
+}
+.feature-card:hover{border-color:var(--purple);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5),var(--glow-purple)}
+.feature-card:hover::after{transform:scaleX(1)}
+.feature-num{
+  font-size:.7rem;color:var(--gold);letter-spacing:.15em;font-weight:700;
+  margin-bottom:.5rem;
+}
+.feature-title{font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+.feature-desc{font-size:.9rem;color:var(--muted);line-height:1.65}
+.feature-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.tag{
+  font-size:.7rem;padding:.2rem .6rem;border-radius:10px;
+  background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.3);
+  color:var(--neon);
+}
+
+/* ── PHASES SECTION ───────────────────────────────────────────────── */
+#phases{background:var(--bg2)}
+.phases-nav{
+  display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;
+}
+.phase-tab{
+  padding:.5rem 1.25rem;border-radius:20px;font-size:.85rem;font-weight:600;
+  border:1px solid var(--border);color:var(--muted);
+  transition:all .2s;
+}
+.phase-tab.active,.phase-tab:hover{
+  color:var(--white);border-color:var(--purple);
+  background:rgba(124,58,237,.25);
+}
+.phase-panel{display:none}
+.phase-panel.active{display:block}
+.phase-header{
+  display:flex;align-items:center;gap:1.5rem;
+  margin-bottom:2rem;
+  padding:1.5rem;
+  background:var(--card);border-radius:var(--r);
+  border:1px solid var(--border);
+}
+.phase-num-badge{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;font-weight:700;font-family:'Playfair Display',Georgia,serif;
+  flex-shrink:0;
+}
+.phase-meta{flex:1}
+.phase-name{font-size:1.4rem;font-weight:700;font-family:'Playfair Display',Georgia,serif;margin-bottom:.2rem}
+.phase-weeks{font-size:.8rem;color:var(--muted)}
+.phase-tagline{font-size:.95rem;color:var(--neon);font-style:italic;margin-top:.5rem}
+.deliverables-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;
+  margin-bottom:1.5rem;
+}
+.deliverable{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.25rem;display:flex;align-items:flex-start;gap:.9rem;
+  transition:border-color .2s;
+}
+.deliverable:hover{border-color:var(--purple)}
+.deliverable-icon{font-size:1.5rem;flex-shrink:0;margin-top:.1rem}
+.deliverable-title{font-size:.95rem;font-weight:600;margin-bottom:.25rem}
+.deliverable-desc{font-size:.82rem;color:var(--muted)}
+.tasks-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;
+}
+.task-card{
+  background:rgba(6,4,15,.6);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.25rem;
+}
+.task-header{
+  display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem;
+}
+.task-icon{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.35);flex-shrink:0;
+}
+.task-title{font-size:.95rem;font-weight:600}
+.task-points{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.task-points li{
+  font-size:.82rem;color:var(--muted);
+  display:flex;align-items:baseline;gap:.5rem;
+}
+.task-points li::before{content:"▸";color:var(--purple);flex-shrink:0;font-size:.7rem}
+.task-tech{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.8rem}
+.tech-badge{
+  font-size:.68rem;padding:.15rem .5rem;border-radius:8px;
+  background:rgba(67,56,202,.2);border:1px solid rgba(67,56,202,.35);color:var(--neon);
+}
+
+/* ── TIMELINE ─────────────────────────────────────────────────────── */
+#timeline{background:var(--bg)}
+.timeline-track{
+  position:relative;margin-top:3rem;
+  padding-bottom:2rem;
+}
+.timeline-bar-bg{
+  position:absolute;top:22px;left:0;right:0;height:4px;
+  background:var(--border);border-radius:2px;
+}
+.timeline-bar-fill{
+  position:absolute;top:22px;left:0;height:4px;
+  background:linear-gradient(90deg,var(--purple),var(--teal),var(--amber),var(--emerald));
+  border-radius:2px;
+  width:0;transition:width 2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.timeline-phases{
+  display:flex;justify-content:space-between;
+  position:relative;z-index:2;
+}
+.tl-phase{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 .5rem;
+}
+.tl-dot{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;font-weight:700;
+  border:2px solid var(--white);
+  flex-shrink:0;margin-bottom:.75rem;
+  position:relative;z-index:3;
+  transition:transform .3s,box-shadow .3s;
+}
+.tl-dot:hover{transform:scale(1.2)}
+.tl-label{font-size:.8rem;font-weight:600;margin-bottom:.25rem}
+.tl-weeks{font-size:.7rem;color:var(--muted)}
+.tl-cards{margin-top:1.25rem}
+.tl-card{
+  background:var(--card);border-radius:var(--r);border:1px solid;
+  padding:.9rem;text-align:left;
+}
+.tl-card-item{
+  font-size:.78rem;color:var(--off);
+  display:flex;align-items:baseline;gap:.4rem;
+  padding:.15rem 0;
+}
+.tl-card-item::before{content:"·";color:var(--muted)}
+
+/* ── PALM MODULE ──────────────────────────────────────────────────── */
+#palm{background:var(--bg2)}
+.palm-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;
+}
+.palm-steps{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+.palm-step{
+  display:flex;align-items:flex-start;gap:1rem;
+  position:relative;
+}
+.palm-step:not(:last-child)::after{
+  content:"";position:absolute;left:19px;top:44px;bottom:-8px;
+  width:1px;background:var(--border);
+}
+.step-circle{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;font-weight:700;
+  flex-shrink:0;
+  border:1px solid;
+}
+.step-body{flex:1;padding-top:.25rem}
+.step-title{font-size:.95rem;font-weight:600;margin-bottom:.2rem}
+.step-desc{font-size:.83rem;color:var(--muted)}
+.palm-demo{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:2rem;display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+}
+.palm-circle{
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgba(124,58,237,.5),rgba(67,56,202,.2),transparent);
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;
+  box-shadow:0 0 40px rgba(124,58,237,.3),0 0 80px rgba(245,158,11,.15);
+  animation:orbPulse 4s ease-in-out infinite;
+}
+.score-badge{
+  display:flex;flex-direction:column;align-items:center;
+  background:rgba(245,158,11,.1);border:1.5px solid var(--gold);
+  border-radius:var(--r);padding:.75rem 1.5rem;
+  box-shadow:var(--glow-gold);
+}
+.score-num{font-size:2.5rem;font-weight:700;color:var(--gold);font-family:'Playfair Display',Georgia,serif;line-height:1}
+.score-label{font-size:.7rem;letter-spacing:.15em;color:var(--muted);margin-top:.2rem}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;width:100%}
+.metric{
+  background:rgba(6,4,15,.6);border:1px solid var(--border);
+  border-radius:10px;padding:.75rem;
+}
+.metric-label{font-size:.72rem;color:var(--muted);margin-bottom:.4rem}
+.metric-bar{height:6px;background:rgba(46,31,94,.8);border-radius:3px;overflow:hidden}
+.metric-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.metric-val{font-size:.8rem;color:var(--gold);font-weight:600;margin-top:.3rem}
+
+/* ── SCANNER LINE ─────────────────────────────────────────────────── */
+.scanner-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  box-shadow: 0 0 12px var(--cyan);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+.scanner-active .scanner-line {
+  opacity: 1;
+  animation: scanSweep 2s ease-in-out infinite;
+}
+@keyframes scanSweep {
+  0% { top: 10%; }
+  50% { top: 90%; }
+  100% { top: 10%; }
+}
+.scan-status-overlay {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(13, 7, 32, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.78rem;
+  color: var(--cyan);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-align: center;
+  width: 80%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: var(--glow-neon);
+  z-index: 12;
+}
+.scanner-active .scan-status-overlay {
+  opacity: 1;
+}
+
+/* ── AI CHAT SECTION ──────────────────────────────────────────────── */
+#chat{background:var(--bg)}
+.chat-layout{
+  display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:start;
+}
+.chat-window{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;
+}
+.chat-topbar{
+  display:flex;align-items:center;gap:.75rem;
+  padding:1rem 1.25rem;
+  background:rgba(124,58,237,.15);border-bottom:1px solid var(--border);
+}
+.chat-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--indigo));
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  border:1.5px solid var(--neon);
+  animation:orbPulse 3s ease-in-out infinite;
+}
+.chat-name{font-size:.9rem;font-weight:600}
+.chat-status{font-size:.72rem;color:var(--green)}
+.chat-messages{
+  padding:1.25rem;display:flex;flex-direction:column;gap:.9rem;
+  height:380px;overflow-y:auto;
+}
+.chat-msg{
+  max-width:80%;padding:.75rem 1rem;border-radius:12px;
+  font-size:.87rem;line-height:1.5;
+  animation:fadeUp .4s ease both;
+}
+.chat-msg.ai{
+  background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.3);
+  align-self:flex-start;border-bottom-left-radius:4px;
+  color:var(--off);
+}
+.chat-msg.user{
+  background:rgba(67,56,202,.3);border:1px solid rgba(67,56,202,.4);
+  align-self:flex-end;border-bottom-right-radius:4px;
+  color:var(--white);
+}
+.chat-input-area{
+  display:flex;gap:.6rem;padding:.9rem 1.1rem;
+  border-top:1px solid var(--border);
+}
+.chat-input{
+  flex:1;background:rgba(6,4,15,.7);border:1px solid var(--border);
+  border-radius:20px;padding:.5rem 1rem;color:var(--white);
+  font-size:.88rem;font-family:inherit;outline:none;
+  transition:border-color .2s;
+}
+.chat-input:focus{border-color:var(--purple)}
+.chat-input::placeholder{color:var(--muted)}
+.chat-send{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--purple);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all .2s;
+  box-shadow:var(--glow-purple);flex-shrink:0;
+}
+.chat-send:hover{background:var(--neon);transform:scale(1.1)}
+.chat-features{display:flex;flex-direction:column;gap:1.25rem}
+.chat-feat{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.25rem;display:flex;gap:1rem;align-items:flex-start;
+  transition:border-color .2s;
+}
+.chat-feat:hover{border-color:var(--neon)}
+.chat-feat-icon{font-size:1.5rem;flex-shrink:0;margin-top:.1rem}
+.chat-feat-title{font-size:.95rem;font-weight:600;margin-bottom:.25rem}
+.chat-feat-desc{font-size:.83rem;color:var(--muted)}
+
+/* ── PRICING SECTION ──────────────────────────────────────────────── */
+#pricing{background:var(--bg2)}
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;margin-top:3rem;
+  align-items:end;
+}
+.pricing-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:2rem 1.75rem;
+  display:flex;flex-direction:column;gap:1rem;
+  position:relative;transition:all .3s;
+}
+.pricing-card:hover{transform:translateY(-6px)}
+.pricing-card.featured{
+  border-color:var(--gold);
+  box-shadow:var(--glow-gold);
+  transform:scale(1.04) translateY(-6px);
+}
+.pricing-card.featured:hover{transform:scale(1.04) translateY(-12px)}
+.pricing-best{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:#000;
+  padding:.3rem 1.2rem;border-radius:20px;
+  font-size:.75rem;font-weight:700;letter-spacing:.08em;white-space:nowrap;
+}
+.pricing-plan{font-size:.8rem;color:var(--muted);letter-spacing:.15em;font-weight:600;text-transform:uppercase}
+.pricing-amount{
+  font-size:3rem;font-weight:700;font-family:'Playfair Display',Georgia,serif;color:var(--white);
+  line-height:1;
+}
+.pricing-amount span{font-size:1rem;color:var(--muted)}
+.pricing-period{font-size:.82rem;color:var(--muted);margin-top:.25rem}
+.pricing-divider{height:1px;background:var(--border);margin:.25rem 0}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.pricing-features li{
+  display:flex;align-items:center;gap:.65rem;font-size:.88rem;color:var(--off);
+}
+.pricing-features li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0}
+.pricing-btn{
+  display:block;text-align:center;
+  padding:.75rem 1.5rem;border-radius:25px;font-size:.9rem;font-weight:600;
+  transition:all .25s;margin-top:.5rem;
+}
+.pricing-btn.free{
+  border:1.5px solid var(--border);color:var(--muted);
+}
+.pricing-btn.free:hover{border-color:var(--purple);color:var(--white);background:rgba(124,58,237,.2)}
+.pricing-btn.pro{
+  background:rgba(124,58,237,.3);border:1.5px solid var(--purple);color:var(--white);
+}
+.pricing-btn.pro:hover{background:var(--purple)}
+.pricing-btn.premium{
+  background:var(--gold);color:#000;border:1.5px solid var(--gold);
+}
+.pricing-btn.premium:hover{background:var(--goldL)}
+
+/* ── TECH STACK ───────────────────────────────────────────────────── */
+#tech{background:var(--bg)}
+.tech-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;
+  margin-top:3rem;
+}
+.tech-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.5rem;transition:all .3s;
+}
+.tech-card:hover{border-color:var(--neon);transform:translateY(-4px);box-shadow:var(--glow-neon)}
+.tech-card-title{font-size:1rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.tech-stack-list{display:flex;flex-direction:column;gap:.6rem}
+.tech-item{
+  display:flex;align-items:center;gap:.65rem;
+}
+.tech-item-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.tech-item-name{font-size:.88rem;color:var(--off)}
+.tech-item-desc{font-size:.78rem;color:var(--muted);margin-left:auto}
+
+/* ── STATS ────────────────────────────────────────────────────────── */
+.stats-bar{
+  background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);
+  border-radius:var(--r);padding:2rem;margin-bottom:3rem;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.5rem;
+}
+.stat{text-align:center}
+.stat-num{font-size:2.2rem;font-weight:700;font-family:'Playfair Display',Georgia,serif;color:var(--gold)}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:.25rem;letter-spacing:.05em}
+
+/* ── CTA FINAL ────────────────────────────────────────────────────── */
+#cta{
+  background:var(--bg2);text-align:center;padding:8rem 1.5rem;
+  position:relative;overflow:hidden;
+}
+#cta::before{
+  content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.2) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-title{
+  font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.5rem,7vw,5rem);font-weight:700;
+  margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--white),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cta-sub{font-size:1.05rem;color:var(--muted);margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-stack{
+  display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;
+}
+.cta-tech{
+  font-size:.75rem;color:var(--neon);
+  padding:.25rem .7rem;border-radius:10px;
+  background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.2);
+}
+
+/* ── FOOTER ───────────────────────────────────────────────────────── */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem 1.5rem;text-align:center;
+  font-size:.8rem;color:var(--muted);
+}
+footer strong{color:var(--gold)}
+
+/* ── ANIMATIONS ───────────────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbPulse{0%,100%{box-shadow:0 0 40px rgba(124,58,237,.35),0 0 80px rgba(124,58,237,.15)}50%{box-shadow:0 0 60px rgba(124,58,237,.55),0 0 120px rgba(124,58,237,.25)}}
+@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes scrollPulse{0%,100%{opacity:.5;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* ── REVEAL ANIMATIONS ────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── MOBILE ───────────────────────────────────────────────────────── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:fixed;inset:64px 0 0;background:rgba(6,4,15,.97);
+    padding:2rem;gap:1.25rem;z-index:99;
+  }
+  .nav-links.open a{font-size:1.1rem;color:var(--white)}
+  .nav-hamburger{display:flex}
+  .about-grid,.palm-layout,.chat-layout{grid-template-columns:1fr}
+  .timeline-phases{flex-direction:column;gap:1.5rem}
+  .timeline-bar-bg,.timeline-bar-fill{display:none}
+  .tl-dot{margin-bottom:0}
+  .tl-phase{flex-direction:row;align-items:flex-start;gap:1rem;text-align:left}
+  .pricing-card.featured{transform:none}
+  .about-orb{height:260px}
+}
+
+/* ── PHASE COLORS ─────────────────────────────────────────────────── */
+.p1{--pc:#7C3AED}.p2{--pc:#4338CA}.p3{--pc:#0891B2}.p4{--pc:#D97706}.p5{--pc:#059669}
+.phase-panel .phase-num-badge{background:rgba(var(--pcr),.2);border:2px solid var(--pc);color:var(--pc)}
+.p1{--pcr:124,58,237}.p2{--pcr:67,56,202}.p3{--pcr:8,145,178}.p4{--pcr:217,119,6}.p5{--pcr:5,150,105}
+.phase-tab.p1.active{border-color:#7C3AED;background:rgba(124,58,237,.2);color:#fff}
+.phase-tab.p2.active{border-color:#4338CA;background:rgba(67,56,202,.2);color:#fff}
+.phase-tab.p3.active{border-color:#0891B2;background:rgba(8,145,178,.2);color:#fff}
+.phase-tab.p4.active{border-color:#D97706;background:rgba(217,119,6,.2);color:#fff}
+.phase-tab.p5.active{border-color:#059669;background:rgba(5,150,105,.2);color:#fff}
+</style>
+</head>
+<body>
+
+<!-- STAR CANVAS -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">DESTINY<span>X</span></div>
+  <div class="nav-links" id="nav-links">
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#personalize">Personalize</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#chat">AI Chat</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#pricing" class="nav-cta">Get Started</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-zodiac-ring" id="zodiac-ring"></div>
+
+  <div class="hero-badge">PREMIUM AI ASTROLOGY</div>
+
+  <h1 class="hero-title">
+    <span class="word-destiny">DESTINY</span>
+    <span class="word-x">X</span>
+  </h1>
+
+  <p class="hero-sub">
+    <span>AI-Powered Astrology</span> · Palm Reading · Numerology · Kundli
+  </p>
+
+  <div class="hero-pills">
+    <span class="pill">🔮 Palm Reading</span>
+    <span class="pill">♈ Horoscopes</span>
+    <span class="pill">🔢 Numerology</span>
+    <span class="pill">💞 Compatibility</span>
+    <span class="pill">🤖 AI Chat</span>
+    <span class="pill">📄 Premium Reports</span>
+  </div>
+
+  <div class="hero-btns">
+    <a href="#personalize" class="btn-primary">✦ Start Your Journey</a>
+    <a href="#features" class="btn-outline">Explore Features</a>
+  </div>
+
+  <div class="scroll-cue">scroll to explore</div>
+</section>
+
+<!-- ══ PERSONALIZE FORM ═══════════════════════════════════════════════ -->
+<section id="personalize" style="background:var(--bg);">
+  <div class="container pad">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <p class="section-label">COSMIC ONBOARDING</p>
+      <h2 class="section-title">Personalize Your Cosmic Blueprint</h2>
+      <p class="section-desc" style="margin:0 auto;">Enter your birth details and upload your palm image to calculate your Kundli, Numerology grids, and Palm metrics in real-time.</p>
+    </div>
+    
+    <div class="glass-card" style="max-width:650px; margin:0 auto; padding:2.5rem; border-color:var(--purple); box-shadow:var(--glow-purple);">
+      <form id="onboarding-form" onsubmit="generateBlueprint(event); return false;" style="display:flex; flex-direction:column; gap:1.5rem;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;" class="about-grid">
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <label style="font-size:0.8rem; color:var(--muted); font-weight:600;">Full Name</label>
+            <input type="text" id="form-name" placeholder="Enter your full name" style="background:rgba(6,4,15,.7); border:1px solid var(--border); border-radius:8px; padding:0.6rem 1rem; color:var(--white); outline:none; font-family:inherit;" />
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <label style="font-size:0.8rem; color:var(--muted); font-weight:600;">Date of Birth</label>
+            <input type="date" id="form-dob" style="background:rgba(6,4,15,.7); border:1px solid var(--border); border-radius:8px; padding:0.6rem 1rem; color:var(--white); outline:none; font-family:inherit;" />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;" class="about-grid">
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <label style="font-size:0.8rem; color:var(--muted); font-weight:600;">Time of Birth</label>
+            <input type="time" id="form-tob" style="background:rgba(6,4,15,.7); border:1px solid var(--border); border-radius:8px; padding:0.6rem 1rem; color:var(--white); outline:none; font-family:inherit;" />
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <label style="font-size:0.8rem; color:var(--muted); font-weight:600;">Place of Birth</label>
+            <input type="text" id="form-pob" placeholder="e.g. London, UK" style="background:rgba(6,4,15,.7); border:1px solid var(--border); border-radius:8px; padding:0.6rem 1rem; color:var(--white); outline:none; font-family:inherit;" />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <label style="font-size:0.8rem; color:var(--muted); font-weight:600;">Upload Palm Image (Optional)</label>
+          <input type="file" id="form-palm-file" accept="image/*" style="background:rgba(6,4,15,.7); border:1px solid var(--border); border-radius:8px; padding:0.6rem 1rem; color:var(--muted); outline:none; font-family:inherit; cursor:pointer;" />
+        </div>
+
+        <button type="submit" id="btn-submit-blueprint" class="btn-primary" style="width:100%; padding:0.9rem; font-size:1rem; border-radius:8px; margin-top:0.5rem;">
+          ✦ Unlock Cosmic Blueprint ✦
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DYNAMIC COSMIC DASHBOARD ══════════════════════════════════════ -->
+<section id="dashboard" style="display:none; background:var(--bg2);">
+  <div class="container pad">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <p class="section-label">LIVE READINGS</p>
+      <h2 class="section-title" id="dashboard-user-title">Arya's Cosmic Dashboard</h2>
+      <p class="section-desc" style="margin:0 auto;">Your live planetary transits, Chaldean and Pythagorean matrices, and visual palm landmark traces computed in real-time.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1.2fr; gap:2rem; margin-bottom:3rem; align-items:start;" class="about-grid">
+      <!-- Astrology Card -->
+      <div class="glass-card" style="border-color:var(--purple); text-align:center;">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1.5rem; color:var(--gold);">🌌 Kundli Chart (D1)</h3>
+        <div id="dashboard-kundli-container" style="width:100%; aspect-ratio:1; max-width:320px; margin:0 auto;">
+          <!-- SVG Loaded Here -->
+        </div>
+      </div>
+      
+      <!-- Planets Degree Listing -->
+      <div class="glass-card">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1rem; color:var(--purple);">🪐 Planetary Coordinates</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.88rem;">
+            <thead>
+              <tr style="border-bottom:1.5px solid var(--border); color:var(--gold);">
+                <th style="padding:0.75rem 0.5rem;">Planet</th>
+                <th style="padding:0.75rem 0.5rem;">Zodiac Sign</th>
+                <th style="padding:0.75rem 0.5rem; text-align:right;">Degree</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-planets-table">
+              <!-- Planet Rows Loaded Here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Numerology Grid -->
+    <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:2rem; margin-bottom:3rem; align-items:start;" class="about-grid">
+      <!-- Details Card -->
+      <div class="glass-card">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1rem; color:var(--purple);">🔢 Pythagorean vs. Chaldean Matrices</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.88rem;">
+            <thead>
+              <tr style="border-bottom:1.5px solid var(--border); color:var(--gold);">
+                <th style="padding:0.75rem 0.5rem;">Key Core Number</th>
+                <th style="padding:0.75rem 0.5rem;">Pythagorean</th>
+                <th style="padding:0.75rem 0.5rem;">Chaldean</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid rgba(46,31,94,.4);">
+                <td style="padding:0.6rem 0.5rem; font-weight:600;">Life Path Number</td>
+                <td style="padding:0.6rem 0.5rem; color:var(--cyan); font-weight:600;" id="num-lifepath-p">--</td>
+                <td style="padding:0.6rem 0.5rem; color:var(--gold); font-weight:600;" id="num-lifepath-c">--</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(46,31,94,.4);">
+                <td style="padding:0.6rem 0.5rem; font-weight:600;">Birthday Number</td>
+                <td style="padding:0.6rem 0.5rem;" id="num-birthday-p">--</td>
+                <td style="padding:0.6rem 0.5rem;" id="num-birthday-c">--</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(46,31,94,.4);">
+                <td style="padding:0.6rem 0.5rem; font-weight:600;">Expression (Destiny)</td>
+                <td style="padding:0.6rem 0.5rem;" id="num-expression-p">--</td>
+                <td style="padding:0.6rem 0.5rem;" id="num-expression-c">--</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(46,31,94,.4);">
+                <td style="padding:0.6rem 0.5rem; font-weight:600;">Soul Urge (Vowels)</td>
+                <td style="padding:0.6rem 0.5rem;" id="num-soul-p">--</td>
+                <td style="padding:0.6rem 0.5rem;" id="num-soul-c">--</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(46,31,94,.4);">
+                <td style="padding:0.6rem 0.5rem; font-weight:600;">Personality (Consonants)</td>
+                <td style="padding:0.6rem 0.5rem;" id="num-personality-p">--</td>
+                <td style="padding:0.6rem 0.5rem;" id="num-personality-c">--</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:1.5rem; background:rgba(6,4,15,.6); border:1px solid var(--border); border-radius:8px; padding:1.25rem;">
+          <p style="font-size:0.88rem; color:var(--muted);"><strong style="color:var(--gold);">Life Path Guidance:</strong> <span id="num-guidance-text">--</span></p>
+        </div>
+      </div>
+
+      <!-- Palm Scan Display -->
+      <div class="glass-card" style="border-color:var(--purple); text-align:center;">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1.5rem; color:var(--gold);">🤚 Biometric Scan Trace</h3>
+        <div style="width:100%; max-width:240px; margin:0 auto; aspect-ratio:1; background:rgba(6,4,15,.6); border:1px solid var(--border); border-radius:12px; display:flex; align-items:center; justify-content:center; overflow:hidden;" id="dashboard-palm-img-container">
+          <span style="color:var(--muted); font-size:4rem;">🤚</span>
+        </div>
+        <p style="font-size:0.75rem; color:var(--muted); margin-top:1rem;">Processed computer vision skeleton overlay mapping key coordinate landmarks.</p>
+      </div>
+    </div>
+
+    <!-- Compatibility Matcher Grid Row -->
+    <div class="glass-card" id="compatibility-matcher-card" style="margin-bottom:3rem; border-color:var(--neon); box-shadow:var(--glow-neon);">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1.5rem; color:var(--gold); text-align:center;">💞 Partner Synastry Matcher</h3>
+      
+      <div style="display:grid; grid-template-columns:1fr 1.2fr; gap:2rem; align-items:start;" class="about-grid">
+        <!-- Partner Form -->
+        <div style="display:flex; flex-direction:column; gap:1.2rem;">
+          <h4 style="font-size:0.95rem; color:var(--neon); border-bottom:1px solid var(--border); padding-bottom:0.5rem; font-weight:600;">Partner Details</h4>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <label style="font-size:0.78rem; color:var(--muted); font-weight:600;">Partner Full Name</label>
+            <input type="text" id="partner-name" placeholder="Enter partner's name" style="background:rgba(6,4,15,.7); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.8rem; color:var(--white); outline:none; font-family:inherit;" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-size:0.78rem; color:var(--muted); font-weight:600;">Date of Birth</label>
+              <input type="date" id="partner-dob" style="background:rgba(6,4,15,.7); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.8rem; color:var(--white); outline:none; font-family:inherit;" />
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-size:0.78rem; color:var(--muted); font-weight:600;">Time of Birth</label>
+              <input type="time" id="partner-tob" value="12:00" style="background:rgba(6,4,15,.7); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.8rem; color:var(--white); outline:none; font-family:inherit;" />
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <label style="font-size:0.78rem; color:var(--muted); font-weight:600;">Place of Birth</label>
+            <input type="text" id="partner-pob" placeholder="e.g. Paris, France" style="background:rgba(6,4,15,.7); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.8rem; color:var(--white); outline:none; font-family:inherit;" />
+          </div>
+          <button onclick="calculateCompatibility(event)" id="btn-submit-compatibility" class="btn-primary" style="padding:0.7rem; font-size:0.9rem; border-radius:8px; width:100%; border-color:var(--neon); background:rgba(67,56,202,.4);">
+            ✦ Calculate Love Match ✦
+          </button>
+        </div>
+
+        <!-- Matching Results -->
+        <div class="glass-card" style="background:rgba(6,4,15,.4); border-color:rgba(129,140,248,.2); height:100%;">
+          <h4 style="font-size:0.95rem; color:var(--gold); border-bottom:1px solid var(--border); padding-bottom:0.5rem; font-weight:600; text-align:center;">Synastry Scores</h4>
+          
+          <div style="text-align:center; margin:1.5rem 0;">
+            <div id="compat-overall-val" style="font-size:3.5rem; font-weight:700; font-family:'Playfair Display',serif; color:var(--gold); line-height:1;">--%</div>
+            <div style="font-size:0.7rem; color:var(--muted); letter-spacing:0.1em; margin-top:0.3rem;">OVERALL ALIGNMENT</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.8rem;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-bottom:0.25rem;">
+                <span>Love & Emotion</span>
+                <span id="compat-love-pct" style="color:var(--gold); font-weight:600;">--%</span>
+              </div>
+              <div style="height:5px; background:rgba(46,31,94,.8); border-radius:3px; overflow:hidden;">
+                <div id="compat-love-bar" style="width:0%; height:100%; background:var(--purple); border-radius:3px; transition:width 1s;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-bottom:0.25rem;">
+                <span>Communication</span>
+                <span id="compat-comm-pct" style="color:var(--neon); font-weight:600;">--%</span>
+              </div>
+              <div style="height:5px; background:rgba(46,31,94,.8); border-radius:3px; overflow:hidden;">
+                <div id="compat-comm-bar" style="width:0%; height:100%; background:var(--neon); border-radius:3px; transition:width 1s;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-bottom:0.25rem;">
+                <span>Trust & Loyalty</span>
+                <span id="compat-trust-pct" style="color:var(--green); font-weight:600;">--%</span>
+              </div>
+              <div style="height:5px; background:rgba(46,31,94,.8); border-radius:3px; overflow:hidden;">
+                <div id="compat-trust-bar" style="width:0%; height:100%; background:var(--green); border-radius:3px; transition:width 1s;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-bottom:0.25rem;">
+                <span>Career Sync</span>
+                <span id="compat-career-pct" style="color:var(--goldL); font-weight:600;">--%</span>
+              </div>
+              <div style="height:5px; background:rgba(46,31,94,.8); border-radius:3px; overflow:hidden;">
+                <div id="compat-career-bar" style="width:0%; height:100%; background:var(--gold); border-radius:3px; transition:width 1s;"></div>
+              </div>
+            </div>
+          </div>
+          
+          <p id="compat-desc-text" style="font-size:0.8rem; color:var(--muted); margin-top:1.5rem; line-height:1.5; font-style:italic; text-align:center;">
+            Enter details to calculate partner alignment.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premium Report Button -->
+    <div class="glass-card" style="text-align:center; border-color:var(--gold); box-shadow:var(--glow-gold); max-width:650px; margin:0 auto; padding:2rem;">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--gold); margin-bottom:0.5rem;">✦ Premium PDF Compendium ✦</h3>
+      <p style="font-size:0.9rem; color:var(--off); margin-bottom:1.5rem;">Compile your personalized, dynamic 30+ page cosmic report instantly from our PDF rendering engine.</p>
+      <button onclick="downloadPDFReport()" class="btn-primary" style="background:var(--gold); color:#000; border-color:var(--gold); box-shadow:none; font-weight:700;">
+        Download Personalized PDF Report
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══════════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container pad">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">WHAT IS DESTINY X</p>
+        <h2 class="section-title">Ancient Wisdom<br/>Meets AI</h2>
+        <p class="section-desc">
+          Destiny X is a premium AI-powered mobile platform that combines thousands of years of Vedic astrology, palmistry, and numerology with cutting-edge machine learning — delivering deeply personal cosmic insights in seconds.
+        </p>
+        <div class="about-features reveal">
+          <div class="glass-card">
+            <div class="card-icon">🌌</div>
+            <div style="font-size:.9rem;font-weight:600">Vedic Precision</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.25rem">Swiss Ephemeris engine with sub-arcsecond accuracy</div>
+          </div>
+          <div class="glass-card">
+            <div class="card-icon">🧠</div>
+            <div style="font-size:.9rem;font-weight:600">AI Intelligence</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.25rem">Gemini 1.5 Pro with 300k Jyotish knowledge corpus</div>
+          </div>
+          <div class="glass-card">
+            <div class="card-icon">📱</div>
+            <div style="font-size:.9rem;font-weight:600">Cross-Platform</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.25rem">Flutter app for Android & iOS with 60fps animations</div>
+          </div>
+          <div class="glass-card">
+            <div class="card-icon">🔐</div>
+            <div style="font-size:.9rem;font-weight:600">Private & Secure</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.25rem">GDPR-ready · JWT auth · Zero raw biometric storage</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-orb reveal">
+        <div class="orb-ring" style="width:360px;height:360px;border-color:rgba(129,140,248,.12);animation-duration:30s"></div>
+        <div class="orb-ring" style="width:280px;height:280px;border-color:rgba(245,158,11,.18);animation-duration:18s;animation-direction:reverse"></div>
+        <div class="orb-ring" style="width:200px;height:200px;border-color:rgba(124,58,237,.2);animation-duration:12s"></div>
+        <div class="orb-core">✦</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══════════════════════════════════════════════════════════ -->
+<section style="background:var(--bg);position:relative;z-index:1">
+  <div class="container" style="padding:3rem 1.5rem">
+    <div class="stats-bar reveal">
+      <div class="stat"><div class="stat-num">94%</div><div class="stat-label">Palm AI Accuracy</div></div>
+      <div class="stat"><div class="stat-num">&lt;180ms</div><div class="stat-label">Inference Time</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-label">Grahas Tracked</div></div>
+      <div class="stat"><div class="stat-num">27</div><div class="stat-label">Nakshatras</div></div>
+      <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Languages</div></div>
+      <div class="stat"><div class="stat-num">18 Wk</div><div class="stat-label">Build Timeline</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ═══════════════════════════════════════════════════════ -->
+<section id="features">
+  <div class="container pad">
+    <p class="section-label reveal">CORE MODULES</p>
+    <h2 class="section-title reveal">Six Pillars of<br/>Cosmic Intelligence</h2>
+    <div class="features-grid">
+
+      <div class="feature-card reveal" style="cursor:pointer;" onclick="clickFeature('palm')">
+        <div class="feature-num">M · 01</div>
+        <div class="card-icon" style="background:rgba(124,58,237,.2);border-color:rgba(124,58,237,.4)">🤚</div>
+        <h3 class="feature-title">AI Palm Reading</h3>
+        <p class="feature-desc">Camera capture + MediaPipe landmark detection + custom TFLite classifier trained on 12k annotated palms. Life, Heart, Head & Fate lines scored 0–100 across depth, length & curvature.</p>
+        <div class="feature-tags">
+          <span class="tag">MediaPipe</span><span class="tag">TFLite</span><span class="tag">OpenCV</span><span class="tag">FastAPI</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal" style="cursor:pointer;" onclick="clickFeature('astrology')">
+        <div class="feature-num">M · 02</div>
+        <div class="card-icon" style="background:rgba(67,56,202,.2);border-color:rgba(67,56,202,.4)">♈</div>
+        <h3 class="feature-title">Astrology & Kundli</h3>
+        <p class="feature-desc">Swiss Ephemeris engine (SE 2.10) with sub-arcsecond precision. Generates North/South Indian charts, D1–D9 divisional charts, Nakshatras, Dasha periods & AI-narrated forecasts.</p>
+        <div class="feature-tags">
+          <span class="tag">pyswisseph</span><span class="tag">Gemini 1.5</span><span class="tag">RAG</span><span class="tag">SVG Charts</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal" style="cursor:pointer;" onclick="clickFeature('numerology')">
+        <div class="feature-num">M · 03</div>
+        <div class="card-icon" style="background:rgba(8,145,178,.2);border-color:rgba(8,145,178,.4)">🔢</div>
+        <h3 class="feature-title">Numerology</h3>
+        <p class="feature-desc">Pythagorean & Chaldean systems calculating Life Path, Expression, Soul Urge, Personality & Birthday numbers. Personal year cycles, lucky dates, colors & gem recommendations.</p>
+        <div class="feature-tags">
+          <span class="tag">Pythagorean</span><span class="tag">Chaldean</span><span class="tag">AI Narratives</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal" style="cursor:pointer;" onclick="clickFeature('compatibility')">
+        <div class="feature-num">M · 04</div>
+        <div class="card-icon" style="background:rgba(217,119,6,.2);border-color:rgba(217,119,6,.4)">💕</div>
+        <h3 class="feature-title">Compatibility</h3>
+        <p class="feature-desc">Cross-module scoring weighted from palm, astrology & numerology signals. Love, career, communication, trust & growth axes. Dual Kundli overlay, synastry aspects & shareable cards.</p>
+        <div class="feature-tags">
+          <span class="tag">Synastry</span><span class="tag">Multi-signal</span><span class="tag">0–100 Score</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal" style="cursor:pointer;" onclick="clickFeature('pdf')">
+        <div class="feature-num">M · 05</div>
+        <div class="card-icon" style="background:rgba(124,58,237,.2);border-color:rgba(124,58,237,.4)">📄</div>
+        <h3 class="feature-title">Premium PDF Reports</h3>
+        <p class="feature-desc">Server-side PDF generation (ReportLab / WeasyPrint) with luxury dark cosmic template. Palm scan, Kundli chart, numerology table & compatibility matrix — 30+ pages, shareable via GCS.</p>
+        <div class="feature-tags">
+          <span class="tag">WeasyPrint</span><span class="tag">Cloud Storage</span><span class="tag">Premium Gate</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal" style="cursor:pointer;" onclick="clickFeature('dashboard')">
+        <div class="feature-num">M · 06</div>
+        <div class="card-icon" style="background:rgba(5,150,105,.2);border-color:rgba(5,150,105,.4)">📊</div>
+        <h3 class="feature-title">User Dashboard</h3>
+        <p class="feature-desc">Unified history with saved readings, progress rings & daily insight cards. Report re-download, social sharing, notification preferences & festival alert toggles — all in one cosmic hub.</p>
+        <div class="feature-tags">
+          <span class="tag">Firestore</span><span class="tag">Riverpod</span><span class="tag">History</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ PALM MODULE ════════════════════════════════════════════════════ -->
+<section id="palm">
+  <div class="container pad">
+    <div class="palm-layout">
+      <div>
+        <p class="section-label reveal">PALM READING MODULE</p>
+        <h2 class="section-title reveal">Read Every<br/>Line, Deeply</h2>
+        <p class="section-desc reveal">A 5-step AI pipeline that turns a phone camera into a full palmistry oracle — in under 180ms.</p>
+        <div class="palm-steps reveal">
+          <div class="palm-step">
+            <div class="step-circle" style="background:rgba(124,58,237,.2);border-color:var(--purple);color:var(--purple)">01</div>
+            <div class="step-body">
+              <div class="step-title">Capture</div>
+              <div class="step-desc">Guided overlay, auto-crop & quality gating from camera or gallery</div>
+            </div>
+          </div>
+          <div class="palm-step">
+            <div class="step-circle" style="background:rgba(124,58,237,.2);border-color:var(--neon);color:var(--neon)">02</div>
+            <div class="step-body">
+              <div class="step-title">Detect</div>
+              <div class="step-desc">MediaPipe Hands — 21-point skeleton + palm line segmentation</div>
+            </div>
+          </div>
+          <div class="palm-step">
+            <div class="step-circle" style="background:rgba(124,58,237,.2);border-color:var(--cyan);color:var(--cyan)">03</div>
+            <div class="step-body">
+              <div class="step-title">Classify</div>
+              <div class="step-desc">TFLite model: Life, Heart, Head & Fate line scoring (0–100 each)</div>
+            </div>
+          </div>
+          <div class="palm-step">
+            <div class="step-circle" style="background:rgba(124,58,237,.2);border-color:var(--gold);color:var(--gold)">04</div>
+            <div class="step-body">
+              <div class="step-title">Interpret</div>
+              <div class="step-desc">Gemini AI maps scores to 48 personality archetypes</div>
+            </div>
+          </div>
+          <div class="palm-step">
+            <div class="step-circle" style="background:rgba(5,150,105,.2);border-color:var(--green);color:var(--green)">05</div>
+            <div class="step-body">
+              <div class="step-title">Report</div>
+              <div class="step-desc">Animated results + PDF export saved to Firestore history</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="palm-demo reveal" id="palm-scanner-widget" style="position:relative; cursor:pointer;">
+        <!-- Scanner Visuals -->
+        <input type="file" id="palm-widget-file-input" accept="image/*" style="display:none;" />
+        <div class="scanner-line"></div>
+        <div class="scan-status-overlay" id="scan-status">Tap to Upload & Scan Palm</div>
+
+        <div class="palm-circle" id="palm-orb">🤚</div>
+        <div class="score-badge">
+          <div class="score-num" id="palm-score-val">--<small style="font-size:1.2rem">/100</small></div>
+          <div class="score-label">PALM SCORE</div>
+        </div>
+        <div class="metrics" id="metrics">
+          <div class="metric">
+            <div class="metric-label">Personality</div>
+            <div class="metric-bar"><div class="metric-fill" id="metric-p-fill" style="width:0%;background:var(--purple)"></div></div>
+            <div class="metric-val" id="metric-p-val">--%</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Wealth Index</div>
+            <div class="metric-bar"><div class="metric-fill" id="metric-w-fill" style="width:0%;background:var(--gold)"></div></div>
+            <div class="metric-val" id="metric-w-val">--%</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Love Meter</div>
+            <div class="metric-bar"><div class="metric-fill" id="metric-l-fill" style="width:0%;background:var(--neon)"></div></div>
+            <div class="metric-val" id="metric-l-val">--%</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Health</div>
+            <div class="metric-bar"><div class="metric-fill" id="metric-h-fill" style="width:0%;background:var(--green)"></div></div>
+            <div class="metric-val" id="metric-h-val">--%</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center">
+          <span class="tag" style="border-color:var(--purple)">Life Line</span>
+          <span class="tag" style="border-color:var(--neon)">Heart Line</span>
+          <span class="tag" style="border-color:var(--gold)">Head Line</span>
+          <span class="tag" style="border-color:var(--cyan)">Fate Line</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AI CHAT ════════════════════════════════════════════════════════ -->
+<section id="chat">
+  <div class="container pad">
+    <div class="chat-layout">
+      <div>
+        <p class="section-label reveal">AI ASTROLOGER</p>
+        <h2 class="section-title reveal">Your Personal<br/>Cosmic Oracle</h2>
+        <p class="section-desc reveal">Powered by Gemini 1.5 Pro with your birth chart, palm data and numerology injected as context — so every answer is uniquely yours.</p>
+
+        <div class="chat-features reveal" style="margin-top:2rem">
+          <div class="chat-feat">
+            <div class="chat-feat-icon">🧠</div>
+            <div>
+              <div class="chat-feat-title">Contextual Intelligence</div>
+              <div class="chat-feat-desc">System prompt carries your full birth chart, palm scores & numerology numbers. The AI knows you.</div>
+            </div>
+          </div>
+          <div class="chat-feat">
+            <div class="chat-feat-icon">🎙️</div>
+            <div>
+              <div class="chat-feat-title">Voice In & Out</div>
+              <div class="chat-feat-desc">Whisper STT for speech input · Google Neural2 TTS for mystic voice responses in Hindi & English.</div>
+            </div>
+          </div>
+          <div class="chat-feat">
+            <div class="chat-feat-icon">⚡</div>
+            <div>
+              <div class="chat-feat-title">Real-time Streaming</div>
+              <div class="chat-feat-desc">WebSocket token streaming with typewriter effect UI. Responses begin in &lt;500ms.</div>
+            </div>
+          </div>
+          <div class="chat-feat">
+            <div class="chat-feat-icon">🌐</div>
+            <div>
+              <div class="chat-feat-title">8 Languages</div>
+              <div class="chat-feat-desc">Hindi, English, Tamil, Telugu, Bengali, Kannada, Marathi & Gujarati supported at launch.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-window reveal">
+        <div class="chat-topbar">
+          <div class="chat-avatar">🔮</div>
+          <div>
+            <div class="chat-name">Destiny Oracle</div>
+            <div class="chat-status">● Online — AI Active</div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-msg ai">Namaste ✨ I'm your AI astrologer, powered by Gemini 1.5 Pro. I have access to your birth chart, palm reading & numerology. What would you like to explore today?</div>
+        </div>
+        <div class="chat-input-area">
+          <input class="chat-input" id="chat-input" type="text" placeholder="Ask about your career, love, health…" autocomplete="off"/>
+          <button class="chat-send" id="chat-send" aria-label="Send">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PHASES ══════════════════════════════════════════════════════════ -->
+<section id="phases">
+  <div class="container pad">
+    <p class="section-label reveal">DEVELOPMENT ROADMAP</p>
+    <h2 class="section-title reveal">5 Phases to<br/>Launch Destiny X</h2>
+    <p class="section-desc reveal" style="margin-bottom:2rem">18 weeks · 5 phases · 1 app that reads the stars.</p>
+
+    <div class="phases-nav reveal" role="tablist">
+      <button class="phase-tab p1 active" onclick="showPhase(1)" role="tab">01 Foundation</button>
+      <button class="phase-tab p2" onclick="showPhase(2)" role="tab">02 Core Features</button>
+      <button class="phase-tab p3" onclick="showPhase(3)" role="tab">03 AI & Intel</button>
+      <button class="phase-tab p4" onclick="showPhase(4)" role="tab">04 Monetisation</button>
+      <button class="phase-tab p5" onclick="showPhase(5)" role="tab">05 Launch</button>
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="phase-panel p1 active" id="panel-1">
+      <div class="phase-header">
+        <div class="phase-num-badge">01</div>
+        <div class="phase-meta">
+          <div class="phase-name">Foundation</div>
+          <div class="phase-weeks">Week 1–3 · 6 Deliverables</div>
+          <div class="phase-tagline">Build the rocket before you launch it — every decision here shapes the whole product.</div>
+        </div>
+      </div>
+      <div class="deliverables-grid">
+        <div class="deliverable"><div class="deliverable-icon">⚙️</div><div><div class="deliverable-title">Project Setup</div><div class="deliverable-desc">Flutter 3 setup, FastAPI server config, repo structures, and basic pipelines.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">💾</div><div><div class="deliverable-title">Database Design</div><div class="deliverable-desc">PostgreSQL tables for accounts, charts, and scans; Redis session storage cache.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🎨</div><div><div class="deliverable-title">UX Wireframes</div><div class="deliverable-desc">Figma high-fidelity mobile designs of scan gates, daily cards, and chat windows.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🔒</div><div><div class="deliverable-title">Secure Auth</div><div class="deliverable-desc">JWT authorization mechanism, password hashing, and OAuth login flows.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">⚡</div><div><div class="deliverable-title">API Gateway</div><div class="deliverable-desc">CORS gating, request throttling, response optimization middlewares.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🐳</div><div><div class="deliverable-title">Base Docker</div><div class="deliverable-desc">Baseline multi-stage Docker builds configured for test and staging deployments.</div></div></div>
+      </div>
+      <div class="tasks-grid">
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">📱</div><div class="task-title">Mobile Frameworks</div></div>
+          <ul class="task-points">
+            <li>Initialize Flutter 3 setup and build rules</li>
+            <li>Configure Riverpod providers and GoRouter routes</li>
+            <li>Set up iOS CocoaPods and Android gradle definitions</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">Flutter</span><span class="tech-badge">Riverpod</span><span class="tech-badge">GoRouter</span>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">💻</div><div class="task-title">Backend Architecture</div></div>
+          <ul class="task-points">
+            <li>Establish FastAPI framework baseline layouts</li>
+            <li>Configure Alembic models and database clients</li>
+            <li>Implement unit test suites with mock authentication</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">FastAPI</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Alembic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-panel p2" id="panel-2">
+      <div class="phase-header">
+        <div class="phase-num-badge">02</div>
+        <div class="phase-meta">
+          <div class="phase-name">Core Features</div>
+          <div class="phase-weeks">Week 4–7 · 6 Deliverables</div>
+          <div class="phase-tagline">Bringing the stars down to Earth with accurate calculations and camera overlays.</div>
+        </div>
+      </div>
+      <div class="deliverables-grid">
+        <div class="deliverable"><div class="deliverable-icon">📸</div><div><div class="deliverable-title">Camera Overlay</div><div class="deliverable-desc">Custom mobile camera templates guiding ideal hand positioning and capture.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">✋</div><div><div class="deliverable-title">MediaPipe Core</div><div class="deliverable-desc">Hand tracking landmarks coordinates collection pipeline in Python.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🌌</div><div><div class="deliverable-title">Ephemeris Engine</div><div class="deliverable-desc">Integrate Swiss Ephemeris (pyswisseph) libraries for planetary positions.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">📊</div><div><div class="deliverable-title">Astro Charts</div><div class="deliverable-desc">North and South Indian chart calculations returned as customizable SVGs.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🔢</div><div><div class="deliverable-title">Numerology Systems</div><div class="deliverable-desc">Pythagorean and Chaldean conversion algorithms for names and birthdates.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">💞</div><div><div class="deliverable-title">Synastry Engine</div><div class="deliverable-desc">Multi-variable compatibility algorithms compiling charts, numbers, and hands.</div></div></div>
+      </div>
+      <div class="tasks-grid">
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">🎛️</div><div class="task-title">Calculations & Engines</div></div>
+          <ul class="task-points">
+            <li>Write Swiss Ephemeris wrapper resolving latitude/longitude inputs</li>
+            <li>Code Chaldean and Pythagorean algorithms for name mappings</li>
+            <li>Compile SVG templates rendering astrological charts</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">pyswisseph</span><span class="tech-badge">Python</span><span class="tech-badge">SVG</span>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">👁️</div><div class="task-title">Computer Vision Integration</div></div>
+          <ul class="task-points">
+            <li>Design mobile scanner viewfinder with guide layout grids</li>
+            <li>Hook up MediaPipe Python wrappers extracting coordinates</li>
+            <li>Implement basic classifier grading main hand line traits</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">MediaPipe</span><span class="tech-badge">TFLite</span><span class="tech-badge">FastAPI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-panel p3" id="panel-3">
+      <div class="phase-header">
+        <div class="phase-num-badge">03</div>
+        <div class="phase-meta">
+          <div class="phase-name">AI & Intel</div>
+          <div class="phase-weeks">Week 8–11 · 6 Deliverables</div>
+          <div class="phase-tagline">Empowering our cosmic oracle to know you, speak to you, and guide you.</div>
+        </div>
+      </div>
+      <div class="deliverables-grid">
+        <div class="deliverable"><div class="deliverable-icon">🤖</div><div><div class="deliverable-title">Gemini Chat API</div><div class="deliverable-desc">Gemini 1.5 Pro pipeline feeding birth, numbers, and hand metrics in context.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">📚</div><div><div class="deliverable-title">Jyotish RAG</div><div class="deliverable-desc">Vector DB storing hundreds of classical Vedic texts for context retrieval.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🔌</div><div><div class="deliverable-title">WebSockets Setup</div><div class="deliverable-desc">Real-time WebSocket streaming endpoints responding in sub-500ms.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🗣️</div><div><div class="deliverable-title">Mystic TTS</div><div class="deliverable-desc"> Mystic vocal translations powered by Google Cloud Neural2 voices.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🎤</div><div><div class="deliverable-title">Voice Inputs</div><div class="deliverable-desc">OpenAI Whisper integrations enabling vocal question transcribing.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🌍</div><div><div class="deliverable-title">Localization</div><div class="deliverable-desc">Dynamically localize calculations and AI insights across 8 languages.</div></div></div>
+      </div>
+      <div class="tasks-grid">
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">💫</div><div class="task-title">Context & Vector Setup</div></div>
+          <ul class="task-points">
+            <li>Embed classical astrological documentation in vector datasets</li>
+            <li>Serialize raw birth matrices into structured Gemini LLM prompts</li>
+            <li>Establish guardrails shielding chat from unsafe requests</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">Gemini API</span><span class="tech-badge">ChromaDB</span><span class="tech-badge">LangChain</span>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">🎙️</div><div class="task-title">Vocal & Translation Pipelines</div></div>
+          <ul class="task-points">
+            <li>Build WebSocket gateway routing real-time query streams</li>
+            <li>Incorporate Google Neural2 TTS vocal synthesis outputs</li>
+            <li>Integrate Whisper endpoints translating speech-to-text</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">WebSockets</span><span class="tech-badge">Whisper API</span><span class="tech-badge">Google TTS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase-panel p4" id="panel-4">
+      <div class="phase-header">
+        <div class="phase-num-badge">04</div>
+        <div class="phase-meta">
+          <div class="phase-name">Monetisation</div>
+          <div class="phase-weeks">Week 12–14 · 6 Deliverables</div>
+          <div class="phase-tagline">Building the commercial engine to package and sell cosmic insights.</div>
+        </div>
+      </div>
+      <div class="deliverables-grid">
+        <div class="deliverable"><div class="deliverable-icon">📄</div><div><div class="deliverable-title">ReportLab PDF</div><div class="deliverable-desc">Custom engine compiling 30+ pages of high-resolution reports.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">💳</div><div><div class="deliverable-title">Stripe Gateways</div><div class="deliverable-desc">Stripe setup and webhook configurations handling memberships and orders.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🌩️</div><div><div class="deliverable-title">Secure Storage</div><div class="deliverable-desc">GCS uploads protected with expiring, signed retrieval hyperlinks.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🍎</div><div><div class="deliverable-title">Store Billing</div><div class="deliverable-desc">Configure in-app store subscription models for iOS and Android.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🗄️</div><div><div class="deliverable-title">Order Ledger</div><div class="deliverable-desc">Secure database storage holding order logs and PDF receipt records.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">✉️</div><div><div class="deliverable-title">Email Dispatch</div><div class="deliverable-desc">Automated PDF links dispatching systems hooked into transaction successes.</div></div></div>
+      </div>
+      <div class="tasks-grid">
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">📐</div><div class="task-title">PDF Generation Pipeline</div></div>
+          <ul class="task-points">
+            <li>Code ReportLab PDF templates mapping charts and charts</li>
+            <li>Incorporate dynamic styling components for high fidelity printing</li>
+            <li>Configure GCS clients with client access key policies</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">ReportLab</span><span class="tech-badge">GCS</span><span class="tech-badge">Python</span>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">💰</div><div class="task-title">Subscription Billing</div></div>
+          <ul class="task-points">
+            <li>Configure Stripe product profiles and webhook gateways</li>
+            <li>Implement verification logic for mobile store purchases</li>
+            <li>Build backend endpoints checking download tokens validity</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">Stripe API</span><span class="tech-badge">Play Billing</span><span class="tech-badge">StoreKit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase-panel p5" id="panel-5">
+      <div class="phase-header">
+        <div class="phase-num-badge">05</div>
+        <div class="phase-meta">
+          <div class="phase-name">Launch & Scale</div>
+          <div class="phase-weeks">Week 15–18 · 6 Deliverables</div>
+          <div class="phase-tagline">Deploying Destiny X to app stores and scaling globally.</div>
+        </div>
+      </div>
+      <div class="deliverables-grid">
+        <div class="deliverable"><div class="deliverable-icon">🍏</div><div><div class="deliverable-title">TestFlight Beta</div><div class="deliverable-desc">Publish TestFlight pipelines distributing preview builds for testers.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🤖</div><div><div class="deliverable-title">Android Console</div><div class="deliverable-desc">Android staging console deployments, managing testers cohorts.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🌐</div><div><div class="deliverable-title">Global CDNs</div><div class="deliverable-desc">Global network routing for rapid static asset distributions.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🛡️</div><div><div class="deliverable-title">Security Review</div><div class="deliverable-desc">Vulnerability audits, JWT tests, database credential checks.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">📈</div><div><div class="deliverable-title">Sentry Logging</div><div class="deliverable-desc">Integrate error loggers tracking application metrics and crashes.</div></div></div>
+        <div class="deliverable"><div class="deliverable-icon">🚀</div><div><div class="deliverable-title">Global Launch</div><div class="deliverable-desc">App Store release, domain updates, active infrastructure monitoring.</div></div></div>
+      </div>
+      <div class="tasks-grid">
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">🛫</div><div class="task-title">Deployment Automation</div></div>
+          <ul class="task-points">
+            <li>Write Fastlane deployment configurations</li>
+            <li>Setup test user configurations across consoles</li>
+            <li>Implement automated code signing tasks in CI pipelines</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">Fastlane</span><span class="tech-badge">CI/CD</span><span class="tech-badge">App Store</span>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="task-header"><div class="task-icon">📊</div><div class="task-title">Scaling & Reliability</div></div>
+          <ul class="task-points">
+            <li>Optimize slow SQL indexes and caching limits</li>
+            <li>Configure firewalls and DDoS protection shields</li>
+            <li>Establish database backup schedules and alerts systems</li>
+          </ul>
+          <div class="task-tech">
+            <span class="tech-badge">Sentry</span><span class="tech-badge">Nginx</span><span class="tech-badge">Docker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TIMELINE PROGRESSION ═══════════════════════════════════════════ -->
+<section id="timeline">
+  <div class="container pad">
+    <p class="section-label reveal">TIMELINE & ROADMAP</p>
+    <h2 class="section-title reveal">Launch Progression</h2>
+    <p class="section-desc reveal">Follow our weekly checkpoints and deliverables as we launch the cosmic platform.</p>
+
+    <div class="timeline-track reveal">
+      <div class="timeline-bar-bg"></div>
+      <div class="timeline-bar-fill" id="timeline-progress"></div>
+      
+      <div class="timeline-phases">
+        <div class="tl-phase" data-progress="20">
+          <div class="tl-dot" style="background:#7C3AED; border-color:#7C3AED;">1</div>
+          <div class="tl-label">Foundation</div>
+          <div class="tl-weeks">Weeks 1-3</div>
+          <div class="tl-cards">
+            <div class="tl-card" style="border-color:#7C3AED">
+              <div class="tl-card-item">Flutter Workspace Setup</div>
+              <div class="tl-card-item">Postgres/Redis DB Schema</div>
+              <div class="tl-card-item">JWT Authentication API</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-phase" data-progress="40">
+          <div class="tl-dot" style="background:#4338CA; border-color:#4338CA;">2</div>
+          <div class="tl-label">Core Features</div>
+          <div class="tl-weeks">Weeks 4-7</div>
+          <div class="tl-cards">
+            <div class="tl-card" style="border-color:#4338CA">
+              <div class="tl-card-item">MediaPipe Hand Scanning</div>
+              <div class="tl-card-item">Swiss Ephemeris Charting</div>
+              <div class="tl-card-item">Numerology Calculators</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-phase" data-progress="60">
+          <div class="tl-dot" style="background:#0891B2; border-color:#0891B2;">3</div>
+          <div class="tl-label">AI & Intel</div>
+          <div class="tl-weeks">Weeks 8-11</div>
+          <div class="tl-cards">
+            <div class="tl-card" style="border-color:#0891B2">
+              <div class="tl-card-item">Gemini 1.5 Pro Chat RAG</div>
+              <div class="tl-card-item">WebSocket Response Streams</div>
+              <div class="tl-card-item">Neural2 Voice Synthesizer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-phase" data-progress="80">
+          <div class="tl-dot" style="background:#D97706; border-color:#D97706;">4</div>
+          <div class="tl-label">Monetisation</div>
+          <div class="tl-weeks">Weeks 12-14</div>
+          <div class="tl-cards">
+            <div class="tl-card" style="border-color:#D97706">
+              <div class="tl-card-item">ReportLab PDF Compiler</div>
+              <div class="tl-card-item">Stripe Subscription API</div>
+              <div class="tl-card-item">GCS Signed Report URLs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-phase" data-progress="100">
+          <div class="tl-dot" style="background:#059669; border-color:#059669;">5</div>
+          <div class="tl-label">Launch</div>
+          <div class="tl-weeks">Weeks 15-18</div>
+          <div class="tl-cards">
+            <div class="tl-card" style="border-color:#059669">
+              <div class="tl-card-item">TestFlight Beta Dist</div>
+              <div class="tl-card-item">Security Vulnerability Audit</div>
+              <div class="tl-card-item">Live Global Release</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ════════════════════════════════════════════════════════ -->
+<section id="pricing">
+  <div class="container pad">
+    <p class="section-label reveal">MEMBERSHIPS</p>
+    <h2 class="section-title reveal">Align Your Stars</h2>
+    <p class="section-desc reveal">Select the level of access you need to chart your cosmic journey.</p>
+    
+    <div class="pricing-grid reveal">
+      <!-- Free Plan -->
+      <div class="pricing-card">
+        <div class="pricing-plan">Basic Plan</div>
+        <div class="pricing-amount">$0<span>/forever</span></div>
+        <div class="pricing-period">Get basic daily checkins</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Daily dynamic horoscopes</li>
+          <li>Basic compatibility calculator</li>
+          <li>1-page summary palm reading</li>
+          <li>10 monthly AI chat messages</li>
+        </ul>
+        <a href="#chat" class="pricing-btn free">Access Free Oracle</a>
+      </div>
+
+      <!-- Pro Plan -->
+      <div class="pricing-card featured">
+        <div class="pricing-best">RECOMMENDED</div>
+        <div class="pricing-plan" style="color:var(--gold)">Star Pass</div>
+        <div class="pricing-amount">$9.99<span>/month</span></div>
+        <div class="pricing-period">Deep personalized astrological analysis</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Full D1-D9 Kundli Charts</li>
+          <li>Unlimited AI Astrologer Chat</li>
+          <li>Fate, Life, Heart Line Analytics</li>
+          <li>Chaldean & Pythagorean Reports</li>
+          <li>Daily cosmic event alerts</li>
+        </ul>
+        <a href="#chat" class="pricing-btn pro">Start Pro Trial</a>
+      </div>
+
+      <!-- Premium Plan -->
+      <div class="pricing-card">
+        <div class="pricing-plan">Cosmic Pass</div>
+        <div class="pricing-amount">$29.99<span>/one-time</span></div>
+        <div class="pricing-period">One-off premium analysis report</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>30+ page luxury PDF report</li>
+          <li>Audio horoscope downloads</li>
+          <li>1-on-1 AI audio consultation</li>
+          <li>Lifetime saved reading history</li>
+          <li>Shareable cosmic blueprint cards</li>
+        </ul>
+        <a href="#chat" class="pricing-btn premium">Purchase Report</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TECH STACK ═════════════════════════════════════════════════════ -->
+<section id="tech">
+  <div class="container pad">
+    <p class="section-label reveal">ARCHITECTURAL BLUEPRINT</p>
+    <h2 class="section-title reveal">State of the Art<br/>Technology</h2>
+    <p class="section-desc reveal">Destiny X relies on premium open-source systems and cloud infrastructure to ensure sub-180ms speed and airtight user privacy.</p>
+    
+    <div class="tech-grid reveal">
+      <div class="tech-card">
+        <div class="tech-card-title">📱 Mobile Application</div>
+        <div class="tech-stack-list">
+          <div class="tech-item"><span class="tech-item-dot" style="background:#7C3AED"></span><span class="tech-item-name">Flutter 3.x</span><span class="tech-item-desc">Cross-Platform UI</span></div>
+          <div class="tech-item"><span class="tech-item-dot" style="background:#7C3AED"></span><span class="tech-item-name">Riverpod</span><span class="tech-item-desc">State Management</span></div>
+          <div class="tech-item"><span class="tech-item-dot" style="background:#7C3AED"></span><span class="tech-item-name">Camera API</span><span class="tech-item-desc">High-res Capture</span></div>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-title">⚙️ Backend Services</div>
+        <div class="tech-stack-list">
+          <div class="tech-item"><span class="tech-item-dot" style="background:#4338CA"></span><span class="tech-item-name">FastAPI</span><span class="tech-item-desc">Async Python Gateway</span></div>
+          <div class="tech-item"><span class="tech-item-dot" style="background:#4338CA"></span><span class="tech-item-name">PostgreSQL</span><span class="tech-item-desc">User Birth Records</span></div>
+          <div class="tech-item"><span class="tech-item-dot" style="background:#4338CA"></span><span class="tech-item-name">Redis</span><span class="tech-item-desc">Context & Rate Caching</span></div>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-title">🧠 AI & Astrological Core</div>
+        <div class="tech-stack-list">
+          <div class="tech-item"><span class="tech-item-dot" style="background:#0891B2"></span><span class="tech-item-name">Gemini 1.5 Pro</span><span class="tech-item-desc">Text/Image Reasoning</span></div>
+          <div class="tech-item"><span class="tech-item-dot" style="background:#0891B2"></span><span class="tech-item-name">pyswisseph</span><span class="tech-item-desc">Ephemeris Calculations</span></div>
+          <div class="tech-item"><span class="tech-item-dot" style="background:#0891B2"></span><span class="tech-item-name">MediaPipe / TFLite</span><span class="tech-item-desc">Hand Line Classification</span></div>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-title">☁️ Infrastructure & Security</div>
+        <div class="tech-stack-list">
+          <div class="tech-item"><span class="tech-item-dot" style="background:#059669"></span><span class="tech-item-name">Docker Swarm</span><span class="tech-item-desc">High-availability Clusters</span></div>
+          <div class="tech-item"><span class="tech-item-dot" style="background:#059669"></span><span class="tech-item-name">Google Cloud Storage</span><span class="tech-item-desc">Secure PDF Delivery</span></div>
+          <div class="tech-item"><span class="tech-item-dot" style="background:#059669"></span><span class="tech-item-name">AES-256 / JWT</span><span class="tech-item-desc">Airtight Encryption</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══════════════════════════════════════════════════════ -->
+<section id="cta">
+  <div class="container">
+    <h2 class="cta-title reveal">Unveil Your Blueprint</h2>
+    <p class="cta-sub reveal">Connect with the cosmic guides today. Embark on a premium astrological journey that is uniquely yours.</p>
+    <div class="cta-stack reveal">
+      <span class="cta-tech">✦ AI Powered</span>
+      <span class="cta-tech">✦ Vedic Precision</span>
+      <span class="cta-tech">✦ GDPR Compliant</span>
+    </div>
+    <a href="#pricing" class="btn-primary reveal" style="display:inline-block">✦ Claim Your Free Scan</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <p style="margin-bottom:1rem">© 2026 <strong>Destiny X</strong>. All celestial orbits aligned.</p>
+    <p style="color:var(--muted); font-size:0.75rem">Powered by Gemini 1.5 Pro and the Swiss Ephemeris. Built in partnership with mystic guides and machine learning engineers.</p>
+  </div>
+</footer>
+
+<!-- ── SCRIPTS ──────────────────────────────────────────────────────── -->
+<script>
+// 1. STAR CANVAS BACKGROUND ANIMATION
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+let shootingStars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// Populate background stars
+const starCount = 140;
+for (let i = 0; i < starCount; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: Math.random() * 1.5,
+    alpha: Math.random(),
+    alphaSpeed: 0.005 + Math.random() * 0.015,
+    driftX: -0.05 + Math.random() * 0.1,
+    driftY: -0.05 + Math.random() * 0.1
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  // Parallax scrolling offset
+  const scrollOffset = window.scrollY * 0.15;
+  
+  ctx.fillStyle = '#ffffff';
+  stars.forEach(star => {
+    // Twinkle effect
+    star.alpha += star.alphaSpeed;
+    if (star.alpha <= 0.1 || star.alpha >= 1) {
+      star.alphaSpeed = -star.alphaSpeed;
+    }
+    // Subtle drift
+    star.x += star.driftX;
+    star.y += star.driftY;
+    
+    // Boundary wrapping
+    if (star.x < 0) star.x = canvas.width;
+    if (star.x > canvas.width) star.x = 0;
+    if (star.y < 0) star.y = canvas.height;
+    if (star.y > canvas.height) star.y = 0;
+    
+    ctx.save();
+    ctx.globalAlpha = Math.max(0.1, Math.min(1, star.alpha));
+    ctx.beginPath();
+    ctx.arc(star.x, (star.y + scrollOffset) % canvas.height, star.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Dynamic shooting stars
+  if (Math.random() < 0.006 && shootingStars.length < 2) {
+    shootingStars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * (canvas.height * 0.35),
+      length: 70 + Math.random() * 100,
+      speed: 12 + Math.random() * 12,
+      angle: Math.PI / 4, // 45 degrees
+      opacity: 1
+    });
+  }
+
+  shootingStars.forEach((ss, idx) => {
+    ctx.save();
+    ctx.strokeStyle = `rgba(129, 140, 248, ${ss.opacity})`; // Neon/White shade
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(ss.x, ss.y);
+    const endX = ss.x + Math.cos(ss.angle) * ss.length;
+    const endY = ss.y + Math.sin(ss.angle) * ss.length;
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+    ctx.restore();
+
+    ss.x += Math.cos(ss.angle) * ss.speed;
+    ss.y += Math.sin(ss.angle) * ss.speed;
+    ss.opacity -= 0.015;
+
+    if (ss.opacity <= 0 || ss.x > canvas.width || ss.y > canvas.height) {
+      shootingStars.splice(idx, 1);
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+// 2. HERO ROTATING ZODIAC RING SYMBOLS
+const symbols = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+const ring = document.getElementById('zodiac-ring');
+const radius = window.innerWidth < 768 ? 160 : 230;
+
+symbols.forEach((sym, idx) => {
+  const angle = (idx * 30) * Math.PI / 180;
+  const x = Math.cos(angle) * radius;
+  const y = Math.sin(angle) * radius;
+  
+  const span = document.createElement('span');
+  span.className = 'zodiac-symbol';
+  span.innerText = sym;
+  span.style.left = `calc(50% + ${x}px)`;
+  span.style.top = `calc(50% + ${y}px)`;
+  span.style.transform = `translate(-50%, -50%) rotate(${idx * 30 + 90}deg)`;
+  ring.appendChild(span);
+});
+
+// 3. PHASE TAB NAVIGATION PANEL SWITCHING
+function showPhase(phaseNum) {
+  // Hide all panels
+  const panels = document.querySelectorAll('.phase-panel');
+  panels.forEach(p => p.classList.remove('active'));
+  
+  // Deactivate all tabs
+  const tabs = document.querySelectorAll('.phase-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  
+  // Show selected panel
+  const activePanel = document.getElementById(`panel-${phaseNum}`);
+  if (activePanel) activePanel.classList.add('active');
+  
+  // Activate selected tab
+  const activeTab = document.querySelector(`.phase-tab.p${phaseNum}`);
+  if (activeTab) activeTab.classList.add('active');
+}
+
+// 4. MOBILE HAMBURGER MENU DRAWER
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+
+hamburger.addEventListener('click', (e) => {
+  e.stopPropagation();
+  navLinks.classList.toggle('open');
+});
+
+// Close nav drawer on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+  });
+});
+
+// Close nav drawer on click outside
+document.addEventListener('click', (e) => {
+  if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+    navLinks.classList.remove('open');
+  }
+});
+
+// 5. SCROLL INTERSECT OBSERVER FOR REVEALS & TIMELINE PROGRESS
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.12
+});
+reveals.forEach(r => revealObserver.observe(r));
+
+// Navbar scrolled styling
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+
+// Timeline progress filler animation
+const timelineSection = document.getElementById('timeline');
+const timelineProgress = document.getElementById('timeline-progress');
+const timelineObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      timelineProgress.style.width = '100%';
+    }
+  });
+}, {
+  threshold: 0.15
+});
+timelineObserver.observe(timelineSection);
+
+// 6. INTERACTIVE PALM SCANNING SIMULATOR
+const palmWidget = document.getElementById('palm-scanner-widget');
+const scanStatus = document.getElementById('scan-status');
+const scoreVal = document.getElementById('palm-score-val');
+const fillP = document.getElementById('metric-p-fill');
+const fillW = document.getElementById('metric-w-fill');
+const fillL = document.getElementById('metric-l-fill');
+const fillH = document.getElementById('metric-h-fill');
+const valP = document.getElementById('metric-p-val');
+const valW = document.getElementById('metric-w-val');
+const valL = document.getElementById('metric-l-val');
+const valH = document.getElementById('metric-h-val');
+
+let isScanning = false;
+
+// Nav link scroll interceptor
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (href === '#dashboard' && !currentOnboardingData) {
+      e.preventDefault();
+      const formSec = document.getElementById('personalize');
+      formSec.scrollIntoView({ behavior: 'smooth' });
+      
+      const card = document.querySelector('#personalize .glass-card');
+      card.style.transition = 'box-shadow 0.5s ease-in-out, border-color 0.5s';
+      card.style.borderColor = 'var(--gold)';
+      card.style.boxShadow = 'var(--glow-gold)';
+      
+      setTimeout(() => {
+        card.style.borderColor = 'var(--purple)';
+        card.style.boxShadow = 'var(--glow-purple)';
+      }, 2000);
+      
+      alert('Please fill in your birth details below to generate and unlock your Cosmic Dashboard first!');
+    }
+  });
+});
+
+const palmWidgetFileInput = document.getElementById('palm-widget-file-input');
+
+palmWidget.addEventListener('click', (e) => {
+  if (e.target.id === 'palm-widget-file-input') return;
+  if (isScanning) return;
+  palmWidgetFileInput.click();
+});
+
+palmWidgetFileInput.addEventListener('change', async () => {
+  if (palmWidgetFileInput.files.length === 0) return;
+  
+  isScanning = true;
+  palmWidget.classList.add('scanner-active');
+  scoreVal.innerHTML = `--<small style="font-size:1.2rem">/100</small>`;
+  fillP.style.width = '0%';
+  fillW.style.width = '0%';
+  fillL.style.width = '0%';
+  fillH.style.width = '0%';
+  valP.innerText = '--%';
+  valW.innerText = '--%';
+  valL.innerText = '--%';
+  valH.innerText = '--%';
+
+  const logs = [
+    { time: 0, text: '⚡ Connecting to server...' },
+    { time: 600, text: '📸 Uploading hand image...' },
+    { time: 1200, text: '🤚 Server running skeleton trace...' },
+    { time: 1800, text: '🔮 Calibrating lines and ratios...' },
+    { time: 2400, text: '✨ Calculating metrics...' }
+  ];
+
+  logs.forEach(log => {
+    setTimeout(() => {
+      scanStatus.innerText = log.text;
+    }, log.time);
+  });
+
+  try {
+    const formData = new FormData();
+    formData.append('file', palmWidgetFileInput.files[0]);
+
+    const palmRes = await fetch('/api/scan-palm', {
+      method: 'POST',
+      body: formData
+    });
+    const palmData = await palmRes.json();
+
+    setTimeout(() => {
+      palmWidget.classList.remove('scanner-active');
+      scanStatus.innerText = '✓ Scan Complete. Tap to Scan Again.';
+
+      animateCounter(scoreVal, palmData.score, '/100');
+      animateCounter(valP, palmData.personality, '%');
+      animateCounter(valW, palmData.wealth, '%');
+      animateCounter(valL, palmData.love, '%');
+      animateCounter(valH, palmData.health, '%');
+
+      fillP.style.width = `${palmData.personality}%`;
+      fillW.style.width = `${palmData.wealth}%`;
+      fillL.style.width = `${palmData.love}%`;
+      fillH.style.width = `${palmData.health}%`;
+
+      const dashImg = document.getElementById('dashboard-palm-img-container');
+      if (dashImg) {
+        dashImg.innerHTML = `<img src="${palmData.image}" style="width:100%; height:100%; object-fit:cover; border-radius:12px;"/>`;
+      }
+      
+      // Update global onboarding state variable if it exists
+      if (currentOnboardingData) {
+        currentOnboardingData.palm = palmData;
+      } else {
+        alert("Palm scan completed! Enter your birth details in the form above to unlock your full Astrology & Numerology charts.");
+        document.getElementById('personalize').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      isScanning = false;
+    }, 3000);
+
+  } catch (err) {
+    console.error('Scan error:', err);
+    palmWidget.classList.remove('scanner-active');
+    scanStatus.innerText = '✕ Scan Failed. Tap to try again.';
+    isScanning = false;
+  }
+});
+
+function animateCounter(element, targetValue, suffix) {
+  let current = 0;
+  const step = Math.ceil(targetValue / 30);
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= targetValue) {
+      current = targetValue;
+      clearInterval(timer);
+    }
+    if (suffix === '/100') {
+      element.innerHTML = `${current}<small style="font-size:1.2rem">/100</small>`;
+    } else {
+      element.innerText = `${current}${suffix}`;
+    }
+  }, 25);
+}
+
+function clickFeature(moduleName) {
+  if (moduleName === 'palm') {
+    const palmSec = document.getElementById('palm');
+    palmSec.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      document.getElementById('palm-widget-file-input').click();
+    }, 800);
+    return;
+  }
+  
+  // For other modules, if not onboarded, redirect to personalize
+  if (!currentOnboardingData) {
+    const formSec = document.getElementById('personalize');
+    formSec.scrollIntoView({ behavior: 'smooth' });
+    
+    const card = document.querySelector('#personalize .glass-card');
+    card.style.transition = 'box-shadow 0.5s ease-in-out, border-color 0.5s';
+    card.style.borderColor = 'var(--gold)';
+    card.style.boxShadow = 'var(--glow-gold)';
+    
+    setTimeout(() => {
+      card.style.borderColor = 'var(--purple)';
+      card.style.boxShadow = 'var(--glow-purple)';
+    }, 2000);
+    
+    alert(`Please complete the Cosmic Onboarding form below to unlock the ${moduleName} feature!`);
+    return;
+  }
+
+  // If onboarded, navigate to specific visual card
+  if (moduleName === 'astrology') {
+    document.getElementById('dashboard-kundli-container').scrollIntoView({ behavior: 'smooth' });
+  } else if (moduleName === 'numerology') {
+    document.getElementById('num-lifepath-p').scrollIntoView({ behavior: 'smooth' });
+  } else if (moduleName === 'compatibility') {
+    document.getElementById('compatibility-matcher-card').scrollIntoView({ behavior: 'smooth' });
+  } else if (moduleName === 'pdf') {
+    downloadPDFReport();
+  } else if (moduleName === 'dashboard') {
+    document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+async function calculateCompatibility(event) {
+  if (event) event.preventDefault();
+  
+  if (!currentOnboardingData) {
+    alert('Please fill in your own birth details in the Onboarding form above first!');
+    document.getElementById('personalize').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  const pName = document.getElementById('partner-name').value.trim();
+  const pDob = document.getElementById('partner-dob').value;
+  const pTob = document.getElementById('partner-tob').value || '12:00';
+  const pPob = document.getElementById('partner-pob').value.trim() || 'Paris';
+
+  if (!pName || !pDob) {
+    alert('Please enter your partner\'s Name and Date of Birth!');
+    return;
+  }
+
+  const compatBtn = document.getElementById('btn-submit-compatibility');
+  compatBtn.innerText = 'Analyzing Synastry Aspects...';
+  compatBtn.disabled = true;
+
+  try {
+    const res = await fetch('/api/compatibility', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        name1: currentOnboardingData.name,
+        dob1: currentOnboardingData.dob,
+        tob1: currentOnboardingData.tob,
+        pob1: currentOnboardingData.pob,
+        name2: pName,
+        dob2: pDob,
+        tob2: pTob,
+        pob2: pPob
+      })
+    });
+    const data = await res.json();
+
+    // Populate results
+    document.getElementById('compat-overall-val').innerText = `${data.overall}%`;
+    document.getElementById('compat-love-pct').innerText = `${data.love}%`;
+    document.getElementById('compat-comm-pct').innerText = `${data.communication}%`;
+    document.getElementById('compat-trust-pct').innerText = `${data.trust}%`;
+    document.getElementById('compat-career-pct').innerText = `${data.career}%`;
+
+    // Animate bars
+    document.getElementById('compat-love-bar').style.width = `${data.love}%`;
+    document.getElementById('compat-comm-bar').style.width = `${data.communication}%`;
+    document.getElementById('compat-trust-bar').style.width = `${data.trust}%`;
+    document.getElementById('compat-career-bar').style.width = `${data.career}%`;
+
+    document.getElementById('compat-desc-text').innerText = data.description;
+
+  } catch(err) {
+    console.error('Error calculating compatibility:', err);
+    alert('Failed to calculate compatibility. Please check connection.');
+  } finally {
+    compatBtn.innerText = '✦ Calculate Love Match ✦';
+    compatBtn.disabled = false;
+  }
+}
+
+// 8. DYNAMIC FULL-STACK INTEGRATIONS
+let currentOnboardingData = null;
+
+async function generateBlueprint(event) {
+  if (event) event.preventDefault();
+  
+  const nameInput = document.getElementById('form-name');
+  const dobInput = document.getElementById('form-dob');
+  const tobInput = document.getElementById('form-tob');
+  const pobInput = document.getElementById('form-pob');
+
+  // Reset border colors
+  [nameInput, dobInput, tobInput, pobInput].forEach(inp => {
+    inp.style.borderColor = 'var(--border)';
+  });
+
+  const name = nameInput.value.trim();
+  const dob = dobInput.value;
+  const tob = tobInput.value;
+  const pob = pobInput.value.trim();
+
+  if (!name) {
+    nameInput.style.borderColor = 'var(--gold)';
+    nameInput.focus();
+    alert('Please enter your Full Name to calculate your cosmic blueprint!');
+    return;
+  }
+  if (!dob) {
+    dobInput.style.borderColor = 'var(--gold)';
+    dobInput.focus();
+    alert('Please select your Date of Birth!');
+    return;
+  }
+  if (!tob) {
+    tobInput.style.borderColor = 'var(--gold)';
+    tobInput.focus();
+    alert('Please select your Time of Birth!');
+    return;
+  }
+  if (!pob) {
+    pobInput.style.borderColor = 'var(--gold)';
+    pobInput.focus();
+    alert('Please enter your Place of Birth!');
+    return;
+  }
+  
+  const submitBtn = document.getElementById('btn-submit-blueprint');
+  submitBtn.innerText = 'Analyzing Celestial Configurations...';
+  submitBtn.disabled = true;
+  
+  try {
+    // 1. Fetch Astrology
+    const astroRes = await fetch('/api/astrology', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, dob, tob, pob})
+    });
+    const astroData = await astroRes.json();
+    
+    document.getElementById('dashboard-kundli-container').innerHTML = astroData.svg;
+    
+    let planetRows = '';
+    astroData.planets.forEach(p => {
+      planetRows += `<tr style="border-bottom:1px solid rgba(46,31,94,.4);">
+        <td style="padding:0.6rem 0.5rem; font-weight:600;">${p.name}</td>
+        <td style="padding:0.6rem 0.5rem; color:var(--off);">${p.sign}</td>
+        <td style="padding:0.6rem 0.5rem; text-align:right; color:var(--gold); font-family:monospace;">${p.degree}</td>
+      </tr>`;
+    });
+    document.getElementById('dashboard-planets-table').innerHTML = planetRows;
+
+    // 2. Fetch Numerology
+    const numRes = await fetch('/api/numerology', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, dob, tob, pob})
+    });
+    const numData = await numRes.json();
+    
+    document.getElementById('num-lifepath-p').innerText = numData.life_path;
+    document.getElementById('num-lifepath-c').innerText = numData.life_path;
+    document.getElementById('num-birthday-p').innerText = numData.birthday_number;
+    document.getElementById('num-birthday-c').innerText = numData.birthday_number;
+    document.getElementById('num-expression-p').innerText = numData.pythagorean.expression;
+    document.getElementById('num-expression-c').innerText = numData.chaldean.expression;
+    document.getElementById('num-soul-p').innerText = numData.pythagorean.soul_urge;
+    document.getElementById('num-soul-c').innerText = numData.chaldean.soul_urge;
+    document.getElementById('num-personality-p').innerText = numData.pythagorean.personality;
+    document.getElementById('num-personality-c').innerText = numData.chaldean.personality;
+    document.getElementById('num-guidance-text').innerText = numData.life_path_desc;
+
+    // 3. Process Palm Image (if provided or fallback to name/dob)
+    const fileInput = document.getElementById('form-palm-file');
+    let palmData = null;
+    if (fileInput.files.length > 0) {
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+      
+      const palmRes = await fetch('/api/scan-palm', {
+        method: 'POST',
+        body: formData
+      });
+      palmData = await palmRes.json();
+    } else {
+      // Fallback: fetch personalized palm metrics & drawing from server
+      const palmRes = await fetch(`/api/palm-data?name=${encodeURIComponent(name)}&dob=${dob}`);
+      palmData = await palmRes.json();
+    }
+
+    // Update scan visual
+    document.getElementById('dashboard-palm-img-container').innerHTML = `<img src="${palmData.image}" style="width:100%; height:100%; object-fit:cover; border-radius:12px;"/>`;
+    
+    // Update Palm Section Metrics
+    document.getElementById('palm-score-val').innerHTML = `${palmData.score}<small style="font-size:1.2rem">/100</small>`;
+    document.getElementById('metric-p-fill').style.width = `${palmData.personality}%`;
+    document.getElementById('metric-w-fill').style.width = `${palmData.wealth}%`;
+    document.getElementById('metric-l-fill').style.width = `${palmData.love}%`;
+    document.getElementById('metric-h-fill').style.width = `${palmData.health}%`;
+    
+    document.getElementById('metric-p-val').innerText = `${palmData.personality}%`;
+    document.getElementById('metric-w-val').innerText = `${palmData.wealth}%`;
+    document.getElementById('metric-l-val').innerText = `${palmData.love}%`;
+    document.getElementById('metric-h-val').innerText = `${palmData.health}%`;
+    document.getElementById('scan-status').innerText = '✓ Analysis Completed Successfully.';
+
+    // Save Onboarding Data
+    currentOnboardingData = { name, dob, tob, pob, palm: palmData };
+    
+    // Update Dashboard Title
+    document.getElementById('dashboard-user-title').innerText = `${name}'s Cosmic Dashboard`;
+    
+    // Reveal Dashboard
+    const dashboardSec = document.getElementById('dashboard');
+    dashboardSec.style.display = 'block';
+    dashboardSec.scrollIntoView({ behavior: 'smooth' });
+    
+    // Update AI Chat Greeting
+    const greetingMsg = `Namaste ${name} ✨ I have loaded your birth details (Born: ${dob} in ${pob}). Your Sun is in ${astroData.planets.find(p=>p.name==="Sun").sign}, and your Life Path is ${numData.life_path}. What would you like to explore today?`;
+    document.getElementById('chat-messages').innerHTML = `<div class="chat-msg ai">${greetingMsg}</div>`;
+
+  } catch(err) {
+    console.error('Error fetching cosmic blueprint:', err);
+    alert('Celestial lines are congested. Please try again.');
+  } finally {
+    submitBtn.innerText = '✦ Unlock Cosmic Blueprint ✦';
+    submitBtn.disabled = false;
+  }
+}
+
+function downloadPDFReport() {
+  if (!currentOnboardingData) {
+    alert('Please enter your birth details above first!');
+    return;
+  }
+  const { name, dob, tob, pob } = currentOnboardingData;
+  window.open(`/api/pdf-report?name=${encodeURIComponent(name)}&dob=${dob}&tob=${tob}&pob=${encodeURIComponent(pob)}`, '_blank');
+}
+
+// 7. CLIENT-SIDE STREAMING AI ASTROLOGER CHAT SIMULATOR (sse integration)
+const chatInput = document.getElementById('chat-input');
+const chatSend = document.getElementById('chat-send');
+const chatMessages = document.getElementById('chat-messages');
+let chatActive = false;
+
+async function sendMessage() {
+  const query = chatInput.value.trim();
+  if (!query || chatActive) return;
+  chatActive = true;
+  chatInput.value = '';
+
+  // Append user message
+  appendMessage(query, 'user');
+  scrollToBottom();
+
+  // Get current birth form values
+  const name = currentOnboardingData ? currentOnboardingData.name : 'Seeker';
+  const dob = currentOnboardingData ? currentOnboardingData.dob : '2000-01-01';
+  const tob = currentOnboardingData ? currentOnboardingData.tob : '12:00';
+  const pob = currentOnboardingData ? currentOnboardingData.pob : 'Earth';
+
+  // Extract history
+  const historyNodes = document.querySelectorAll('.chat-msg');
+  const history = [];
+  historyNodes.forEach(node => {
+    if (node.classList.contains('ai') && !node.classList.contains('typing')) {
+      history.push({ sender: 'ai', text: node.innerText });
+    } else if (node.classList.contains('user')) {
+      history.push({ sender: 'user', text: node.innerText });
+    }
+  });
+  
+  // Prune history to last 10 messages
+  const recentHistory = history.slice(-10);
+
+  // Add typing indicator
+  const typingIndicator = appendMessage('Consulting planetary alignments...', 'ai typing');
+  scrollToBottom();
+
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        message: query,
+        name,
+        dob,
+        tob,
+        pob,
+        history: recentHistory
+      })
+    });
+
+    typingIndicator.remove();
+    const responseCard = appendMessage('', 'ai');
+    scrollToBottom();
+
+    // Read SSE stream
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop(); // keep partial line in buffer
+
+      for (const line of lines) {
+        const cleanLine = line.trim();
+        if (cleanLine.startsWith('data: ')) {
+          const dataStr = cleanLine.slice(6);
+          if (dataStr === '[DONE]') {
+            break;
+          }
+          try {
+            const dataObj = JSON.parse(dataStr);
+            if (dataObj.text) {
+              responseCard.innerText += dataObj.text;
+              scrollToBottom();
+            }
+          } catch(e) {
+            // Ignore parsing errors on markers
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.error('Chat error:', err);
+    if (typingIndicator) typingIndicator.remove();
+    appendMessage('The oracle was momentarily eclipsed. Please try again.', 'ai');
+    scrollToBottom();
+  } finally {
+    chatActive = false;
+  }
+}
+
+function appendMessage(text, sender) {
+  const card = document.createElement('div');
+  card.className = `chat-msg ${sender}`;
+  card.innerText = text;
+  chatMessages.appendChild(card);
+  return card;
+}
+
+function scrollToBottom() {
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+chatSend.addEventListener('click', sendMessage);
+chatInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendMessage();
+});
+</script>
+</body>
+</html>
