@@ -2080,7 +2080,7 @@ palmWidgetFileInput.addEventListener('change', async () => {
     const formData = new FormData();
     formData.append('file', palmWidgetFileInput.files[0]);
 
-    const palmRes = await fetch('/api/scan-palm', {
+    const palmRes = await fetch('/.netlify/functions/scan_palm', {
       method: 'POST',
       body: formData
     });
@@ -2209,7 +2209,7 @@ async function calculateCompatibility(event) {
   compatBtn.disabled = true;
 
   try {
-    const res = await fetch('/api/compatibility', {
+    const res = await fetch('/.netlify/functions/compatibility', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
@@ -2301,7 +2301,7 @@ async function generateBlueprint(event) {
   
   try {
     // 1. Fetch Astrology
-    const astroRes = await fetch('/api/astrology', {
+    const astroRes = await fetch('/.netlify/functions/astrology', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({name, dob, tob, pob})
@@ -2321,7 +2321,7 @@ async function generateBlueprint(event) {
     document.getElementById('dashboard-planets-table').innerHTML = planetRows;
 
     // 2. Fetch Numerology
-    const numRes = await fetch('/api/numerology', {
+    const numRes = await fetch('/.netlify/functions/numerology', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({name, dob, tob, pob})
@@ -2347,14 +2347,14 @@ async function generateBlueprint(event) {
       const formData = new FormData();
       formData.append('file', fileInput.files[0]);
       
-      const palmRes = await fetch('/api/scan-palm', {
+      const palmRes = await fetch('/.netlify/functions/scan_palm', {
         method: 'POST',
         body: formData
       });
       palmData = await palmRes.json();
     } else {
       // Fallback: fetch personalized palm metrics & drawing from server
-      const palmRes = await fetch(`/api/palm-data?name=${encodeURIComponent(name)}&dob=${dob}`);
+      const palmRes = await fetch(`/.netlify/functions/palm_data?name=${encodeURIComponent(name)}&dob=${dob}`);
       palmData = await palmRes.json();
     }
 
@@ -2404,7 +2404,7 @@ function downloadPDFReport() {
     return;
   }
   const { name, dob, tob, pob } = currentOnboardingData;
-  window.open(`/api/pdf-report?name=${encodeURIComponent(name)}&dob=${dob}&tob=${tob}&pob=${encodeURIComponent(pob)}`, '_blank');
+  window.open(`/.netlify/functions/pdf_report?name=${encodeURIComponent(name)}&dob=${dob}&tob=${tob}&pob=${encodeURIComponent(pob)}`, '_blank');
 }
 
 // 7. CLIENT-SIDE STREAMING AI ASTROLOGER CHAT SIMULATOR (sse integration)
@@ -2448,7 +2448,7 @@ async function sendMessage() {
   scrollToBottom();
 
   try {
-    const response = await fetch('/api/chat', {
+    const response = await fetch('/.netlify/functions/chat', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
